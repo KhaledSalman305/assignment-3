@@ -1,0 +1,34 @@
+//SelectionSort
+
+import 'dart:io';
+
+void SelectionSort(List<int> array) {
+  for (int i = 0; i < array.length - 1; i++) {
+    int minIndex = i;
+
+    for (int j = i + 1; j < array.length; j++) {
+      if (array[j] < array[minIndex]) {
+        minIndex = j;
+      }
+    }
+
+    if (minIndex != i) {
+      int temp = array[i];
+      array[i] = array[minIndex];
+      array[minIndex] = temp;
+    }
+  }
+}
+
+void main() {
+  List<int> array = [];
+
+  print('Enter 6 numbers:');
+  for (int i = 0; i < 6; i++) {
+    int num = int.parse(stdin.readLineSync()!);
+    array.add(num);
+  }
+
+  SelectionSort(array);
+  print('$array');
+}
